@@ -20,6 +20,13 @@ Esta sección se divide en:
 4. Resultados
 5. Trabajo en equipo. 
 
+
+Así mismo se referencian los principales archivos: 
+
+- El notebook con la aumentación de datos y el pipeline se encuentra en: [notebook aumentación](https://github.com/BI-organization/Proyecto1/blob/main/Proyecto1_2.ipynb)
+- El código de la API se encuentra en: [Código API](https://github.com/BI-organization/Proyecto1/tree/main/Deployment)
+
+
 # Proyecto 1 ETAPA 1
 
 En esta sección se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos, Etapa 1.

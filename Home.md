@@ -26,8 +26,53 @@ Así mismo se referencian los principales archivos:
 - El notebook con la aumentación de datos y el pipeline se encuentra en: [notebook aumentación](https://github.com/BI-organization/Proyecto1/blob/main/Proyecto1_2.ipynb)
 - El código de la API se encuentra en: [Código API](https://github.com/BI-organization/Proyecto1/tree/main/Deployment)
 
+#1 Aumentación de datos y reentrenamiento del modelo
+
+### 1.1 Aumentación de datos con prompting
+
+Para mejorar la representación de la clase minoritaria relacionada con el ODS 1 (“Poner fin a la pobreza en todas sus formas en todo el mundo”), se aplicó una estrategia de enriquecimiento de datos mediante prompting. Esta técnica consistió en generar automáticamente nuevos textos utilizando un modelo de lenguaje avanzado (GPT-4o), solicitando crear lotes de textos coherentes y realistas en español, cada uno con entre 30 y 80 palabras, directamente relacionados con el objetivo específico. De esta manera, se incrementó el volumen de datos disponibles para entrenar el modelo, reduciendo el desbalance de clases y fortaleciendo su capacidad de generalización.
+
+Los textos generados se consolidaron en un DataFrame y se etiquetaron con la clase correspondiente, luego se combinaron con el conjunto de datos original. Este conjunto ampliado se dividió en subconjuntos de entrenamiento y prueba, garantizando que el modelo pudiera aprender patrones más representativos de la clase minoritaria y evaluar su desempeño de manera más robusta. Esta estrategia permitió mejorar la cobertura de los ejemplos relacionados con el ODS 1, manteniendo la coherencia y relevancia de los textos utilizados para el reentrenamiento.
+
+El código de esta parte se encuentra en [notebook aumentación](https://github.com/BI-organization/Proyecto1/blob/main/Proyecto1_2.ipynb).
+
+### 1.2 Comparación de modelos
+
+<html>
+<body>
+<p>A continuación se muestra una tabla comparativa de las métricas de evaluación sobre el conjunto de prueba para el modelo sin aumentación de datos y el modelo con aumentación, evidenciando las mejoras alcanzadas tras el reentrenamiento:</p>
+
+Clase | Métrica | Modelo sin aumentación | Modelo con aumentación
+-- | -- | -- | --
+1 | Precision | 0.90 | 0.98
+  | Recall | 0.86 | 0.97
+  | F1-score | 0.88 | 0.98
+3 | Precision | 0.87 | 0.97
+  | Recall | 0.97 | 0.97
+  | F1-score | 0.92 | 0.97
+4 | Precision | 0.97 | 0.97
+  | Recall | 0.91 | 0.98
+  | F1-score | 0.94 | 0.98
+Promedio | Accuracy | 0.92 | 0.98
+  | F1-score avg | 0.92 | 0.98
+
+
+<p>Se observa que la aumentación de datos permitió mejorar de manera consistente la precisión, el recall y el F1-score de todas las clases, aumentando la capacidad del modelo para identificar correctamente opiniones relacionadas con los ODS 1, 3 y 4 y reduciendo el sesgo hacia las clases mayoritarias.</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
 
 # Proyecto 1 ETAPA 1
+
 
 En esta sección se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos, Etapa 1.
 
@@ -45,7 +90,6 @@ Así mismo se referencian los principales archivos:
 - Las predicciones se encuentran en [datos predicciones](https://github.com/BI-organization/Proyecto1/blob/main/Datos%20de%20prueba_proyecto%20(predicciones).xlsx)
 - El pipeline exportado se encuentra en [pipeline](https://github.com/BI-organization/Proyecto1/blob/main/model.joblib)
 
-# 1. Documentación del proceso de aprendizaje automático
 
 En el siguiente canvas de aprendizaje automático se documenta y estructura el proyecto de machine learning. Puede consultar el documento con este [link](https://uniandes-my.sharepoint.com/:w:/g/personal/o_urregov_uniandes_edu_co/EXYTzDAsR5hKqHiRLWi6bQUBgKW4C6uzLaJGDYmKVaB-gw?e=oCvgKP).
 

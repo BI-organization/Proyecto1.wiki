@@ -1,16 +1,18 @@
-![banner notebooks](https://github.com/user-attachments/assets/0d21d7f6-8302-41af-b8b4-90dbb540ce3d)
+
+![banner notebooks](https://github.com/user-attachments/assets/e47ac2de-26ed-4a2c-8bb7-b053546dd0df)
+
 
 # Proyecto 1 - Analítica de textos
-
-# Proyecto 1 ETAPA 2
-
-# Proyecto 1 ETAPA 1
 
 - ### Estudiante 1: Hernán Ramírez
 - ### Estudiante 2: Juan Felipe Camelo
 - ### Estudiante 3: Mauricio Urrego Vásquez
 
-En esta wiki se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos.
+# Proyecto 1 ETAPA 2
+
+# Proyecto 1 ETAPA 1
+
+En esta sección se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos.
 
 Esta wiki se divide en:
 

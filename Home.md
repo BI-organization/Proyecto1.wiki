@@ -2,6 +2,10 @@
 
 # Proyecto 1 - Analítica de textos
 
+# Proyecto 1 ETAPA 2
+
+# Proyecto 1 ETAPA 1
+
 - ### Estudiante 1: Hernán Ramírez
 - ### Estudiante 2: Juan Felipe Camelo
 - ### Estudiante 3: Mauricio Urrego Vásquez

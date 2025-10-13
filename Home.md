@@ -10,11 +10,21 @@
 
 # Proyecto 1 ETAPA 2
 
+En esta sección se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos, Etapa 2.
+
+Esta sección se divide en:
+
+1. Aumentación de datos y reentrenamiento del modelo.
+2. Proceso de automatización del proceso de preparación de datos, construcción del modelo, persistencia del modelo y acceso por medio de API.
+3. Desarrollo de la aplicación y justificación
+4. Resultados
+5. Trabajo en equipo. 
+
 # Proyecto 1 ETAPA 1
 
-En esta sección se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos.
+En esta sección se presenta una descripción de nuestra propuesta para el desarrollo del Proyecto 1 de BI - Analítica de textos, Etapa 1.
 
-Esta wiki se divide en:
+Esta sección se divide en:
 
 1. Documentación del proceso de aprendizaje automático.
 2. Entendimiento y preparación de los datos

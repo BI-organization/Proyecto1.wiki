@@ -142,6 +142,8 @@ Entre los riesgos asociados al uso de la aplicación se encuentran la interpreta
 
 ### 4. Video
 
+En el siguiente link se encuentra el video con la explicación del proyecto: [Video](https://uniandes-my.sharepoint.com/:f:/g/personal/o_urregov_uniandes_edu_co/Eu8jKiVvNM5EuncBilE0868Bh0eNpy5_5eId-AhBqRiFiA?e=raOORi)
+
 ### 5. Trabajo en equipo
 
 

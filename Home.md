@@ -157,7 +157,7 @@ En el siguiente link se encuentra el video con la explicación del proyecto: [Vi
 
 **Reuniones realizadas:** No hubo reuniones realizadas, pero hubo constante comunicación por WhatsApp, en la que se definían los plazos para cada tarea. Primero se realizó toda la parte de ingeniería de datos, posteriormente se desarrolló la aplicación y por último la documentación. Entre los retos encontrados, está la utilización de nuevas herramientas como Docker o FastAPI. Así como el debuggeo de errores con estas plataformas. Asimismo, hubo retos en la definición del reentrenamiento.
 
-
+**Uso IA:** Se utilizó modelos de IA generativa como ChatGPT y Gemini para generación de datos sintéticos, apoyo en la ingeniería de datos, el desarrollo de la API e interpretación de resultados. 
 
 
 ------------------------------------------------------------

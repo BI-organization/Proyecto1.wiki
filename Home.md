@@ -38,9 +38,7 @@ El código de esta parte se encuentra en [notebook aumentación](https://github.
 
 ### 1.2 Comparación de modelos
 
-<html>
-<body>
-<p>A continuación se muestra una tabla comparativa de las métricas de evaluación sobre el conjunto de prueba para el modelo sin aumentación de datos y el modelo con aumentación, evidenciando las mejoras alcanzadas tras el reentrenamiento:</p>
+A continuación se muestra una tabla comparativa de las métricas de evaluación sobre el conjunto de prueba para el modelo sin aumentación de datos y el modelo con aumentación, evidenciando las mejoras alcanzadas tras el reentrenamiento:</p>
 
 Clase | Métrica | Modelo sin aumentación | Modelo con aumentación
 -- | -- | -- | --
@@ -57,19 +55,109 @@ Promedio | Accuracy | 0.92 | 0.98
   | F1-score avg | 0.92 | 0.98
 
 
-<p>Se observa que la aumentación de datos permitió mejorar de manera consistente la precisión, el recall y el F1-score de todas las clases, aumentando la capacidad del modelo para identificar correctamente opiniones relacionadas con los ODS 1, 3 y 4 y reduciendo el sesgo hacia las clases mayoritarias.</p></body></html><!--EndFragment-->
-</body>
-</html>
+Los resultados muestran que la estrategia de aumentación de datos mediante prompting tuvo un impacto positivo significativo en el desempeño del modelo. La clase minoritaria (ODS 1) fue la más beneficiada, ya que el F1-score aumentó de 0.88 a 0.98, indicando que el modelo aprendió mejor a identificar correctamente opiniones relacionadas con la pobreza. Para las clases 3 y 4, aunque ya contaban con un buen desempeño, también se observó una mejora en recall y F1-score, lo que evidencia que el reentrenamiento con datos sintéticos no solo ayudó a equilibrar el modelo, sino que también fortaleció su capacidad de generalización.
+
+La precisión, recall y F1-score promedio pasaron de 0.92 a 0.98, reflejando una mejora sustancial en la exactitud global del modelo al clasificar textos relacionados con los ODS seleccionados. Esto demuestra que la generación de datos sintéticos puede ser una herramienta efectiva para superar problemas de desbalance de clases.
+
+## 2 Proceso de automatización y desarrollo de la API
+
+### 2.1 Pipeline y Endpoints
+
+Para permitir el acceso y uso del modelo analítico por parte de usuarios finales, se desarrolló una API REST utilizando **FastAPI**, que facilita tanto la predicción de nuevas instancias de texto como el reentrenamiento del modelo con datos adicionales. La API cuenta con 2 endpoints: uno para recibir textos individuales o en batch y devolver las predicciones con su probabilidad asociada, otro para reentrenar el modelo mediante un conjunto de datos enviado desde la interfaz o un archivo Excel/CSV, y páginas HTML para interactuar con la aplicación de manera gráfica (`home`, `gui`, `retrain`).
+
+El reentrenamiento se realiza integrando los nuevos datos con el dataset histórico, dividiendo los datos en entrenamiento y prueba, ajustando el pipeline completo del modelo y persistiendo el modelo actualizado en disco. Este flujo asegura que cada reentrenamiento genere métricas de evaluación (precisión, recall, F1-score) y que la versión más reciente del modelo esté disponible para predicciones futuras. Para facilitar el despliegue y la portabilidad, la API fue encapsulada en un **contenedor Docker**, lo que permite ejecutarla de manera consistente en cualquier entorno y simplifica su instalación y escalabilidad. La combinación de FastAPI y Docker asegura que la solución sea replicable.
+
+El código de esta parte lo encontramos en [Código API](https://github.com/BI-organization/Proyecto1/tree/main/Deployment)
+
+### 2.2 Definiciones de reentrenamiento
+
+A continuación se presentan tres enfoques diferentes para el reentrenamiento:
+
+**1. Reentrenamiento completo (Full Retraining)** [referencia](https://mhmohapatra.medium.com/retrain-or-refresh-updating-machine-learning-models-the-right-way-820098a9a3b2)
+
+Consiste en entrenar nuevamente el modelo utilizando todo el conjunto de datos, combinando los datos históricos y los nuevos datos recibidos.
+
+* **Ventajas:**
+
+  * Permite que el modelo aproveche toda la información disponible, manteniendo consistencia y equilibrio.
+  * Mejora la capacidad de generalización al incluir todos los ejemplos previos y nuevos.
+* **Desventajas:**
+
+  * Puede ser costoso en términos de tiempo y recursos computacionales si el dataset es grande.
+  * Requiere almacenamiento y procesamiento de todo el dataset histórico.
+
+**2. Reentrenamiento incremental (Incremental Learning / Online Learning)** [referencia](https://mhmohapatra.medium.com/retrain-or-refresh-updating-machine-learning-models-the-right-way-820098a9a3b2)
+
+El modelo se actualiza únicamente con los nuevos datos, sin necesidad de volver a entrenar con todo el histórico.
+* **Ventajas:**
+
+  * Menor consumo de tiempo y recursos computacionales.
+  * Permite adaptarse rápidamente a cambios recientes en los datos.
+* **Desventajas:**
+
+  * Puede perder información importante del dataset histórico si no se gestiona cuidadosamente.
+  * Riesgo de degradación del desempeño si los nuevos datos son poco representativos.
+
+**3. Reentrenamiento parcial o por submuestras (Mini-batch Retraining)** [referencia](https://medium.com/@nasuhcanturker/batching-and-mini-batch-making-your-deep-learning-model-work-efficiently-1bb5d3481eda)
+
+Se selecciona un subconjunto representativo del histórico junto con los nuevos datos para reentrenar el modelo.
+* **Ventajas:**
+
+  * Balance entre eficiencia y conservación de información histórica.
+  * Reduce el tiempo de entrenamiento en comparación con el reentrenamiento completo.
+* **Desventajas:**
+
+  * Selección del subconjunto puede ser compleja y afectar el desempeño si no es representativa.
+  * No siempre garantiza que todas las tendencias históricas se mantengan.
+
+**Conclusión y enfoque implementado en el proyecto:**
+En este proyecto se eligió **el reentrenamiento completo (Full Retraining)**, combinando los datos históricos con los nuevos textos ingresados por el usuario o subidos en archivos. Esta estrategia se escogió porque garantiza que el modelo mantenga toda la información previamente aprendida y se beneficie del aumento de datos generados mediante prompting y las nuevas entradas de datos, asegurando un desempeño consistente para la clasificación de textos según los ODS 1, 3 y 4. Aunque requiere más tiempo de procesamiento que los otros enfoques, esta opción es más confiable para mantener la calidad y coherencia del modelo en un entorno de aplicación real.
+
+## 3. Desarrollo de la aplicación y justificación
+
+### 3.1 Justificación y proceso de negocio
+
+El usuario principal de la aplicación podría ser un analista o coordinador de políticas públicas dentro del Fondo de Población de las Naciones Unidas (UNFPA) o de otras entidades gubernamentales y organizaciones que participan en procesos de planificación participativa territorial. Este rol se encarga de recolectar, analizar y clasificar opiniones ciudadanas relacionadas con problemáticas sociales y de desarrollo, especialmente aquellas vinculadas a los ODS 1, 3 y 4.
+
+La aplicación se conecta directamente con el proceso de análisis de información textual, automatizando la clasificación de grandes volúmenes de opiniones ciudadanas y asignándolas a los ODS correspondientes, además de proporcionar métricas de confianza sobre cada predicción. Esto permite generar reportes y recomendaciones basadas en la voz de la ciudadanía, apoyando la toma de decisiones informadas y la planificación de políticas públicas.
+
+La importancia de la aplicación para este rol radica en que mejora la eficiencia, reduciendo drásticamente el tiempo que un analista requeriría para revisar manualmente cientos de opiniones. Por último, gracias al reentrenamiento continuo, la aplicación se mantiene actualizada con nuevas tendencias de opinión, asegurando que las decisiones reflejen la realidad cambiante del contexto local.
+
+
+### 3.2 Preguntas
+
+**Recursos informáticos requeridos:**
+
+Para entrenar y reentrenar el modelo analítico se requiere un equipo con capacidad suficiente para procesamiento de datos y aprendizaje automático, incluyendo CPU de múltiples núcleos (8 o más) y memoria RAM adecuada para manejar el dataset combinado (original más datos generados). La ejecución de predicciones en la API es más ligera y puede realizarse en servidores con recursos aceptables, ya que el ingreso de texto sobre un modelo preentrenado no es muy intensiva computacionalmente. La persistencia del modelo se realiza mediante archivos binarios (`.joblib`) y el almacenamiento de datasets históricos en archivos Excel o CSV. El despliegue de la aplicación se realiza mediante FastAPI, construyendo endpoints REST, y se encapsula en un contenedor Docker, lo que facilita la portabilidad y la ejecución consistente en cualquier servidor que soporte Docker.
+
+**Integración con la organización:**
+
+La aplicación se integrará como una herramienta interna para analistas de políticas públicas, conectando directamente con el flujo de trabajo de análisis de información textual. Los usuarios podrán ingresar nuevas opiniones manualmente o mediante carga de archivos, obtener predicciones sobre los ODS correspondientes y generar reportes que alimenten la toma de decisiones estratégicas. El diseño modular de FastAPI permite que se conecte con procesos existentes de planeación participativa, sirviendo como un soporte adicional que automatiza tareas repetitivas y agiliza la clasificación de opiniones ciudadanas.
+
+**Riesgos para el usuario final:**
+
+Entre los riesgos asociados al uso de la aplicación se encuentran la interpretación incorrecta de resultados, ya que aunque el modelo proporciona probabilidades de predicción, el usuario podría asumir un resultado absoluto sin considerar la incertidumbre del modelo. También existe el riesgo de dependencia del modelo, dado que la aplicación no reemplaza la revisión experta; decisiones críticas tomadas únicamente con base en predicciones automáticas podrían ser incompletas. Además, errores en los datos ingresados, como archivos con formato incorrecto o datos inconsistentes, podrían generar fallas en la predicción o en el reentrenamiento. Asimismo, la seguridad y privacidad de los datos es un riesgo importante, ya que se manejan opiniones ciudadanas, por lo que se debe garantizar el acceso controlado y la protección de información.
+
+
+### 4. Video
+
+### 5. Trabajo en equipo
+
+
+**Juan Felipe Camelo – Ingeniero de datos:** Construyó y automatizó el modelo analítico, gestionó la preparación de datos y el reentrenamiento con datos aumentados. Trabajó aproximadamente **25 horas**, concentrando esfuerzo durante la semana de receso y los días de entrega. Su reto principal fue generar textos relevantes mediante prompting, solucionado ajustando los prompts y validando los lotes.
+
+**Hernán Ramírez – Ingeniero de software:** Lideró el diseño y desarrollo de la aplicación web, integrando la API. Dedicó **35 horas**, con mayor intensidad en la semana de entrega. Su reto fue asegurar la robustez de la aplicación y del reentrenamiento, resuelto con validaciones en los endpoints.
+
+**Mauricio Urrego – Líder y documentación:** Coordinó reuniones, asignación de tareas y seguimiento del proyecto, además de elaborar la documentación y  y generando el video de resultados. Trabajó **30 horas**, especialmente en los días previos a la entrega. Su reto fue mantener sincronizados código y documentación, y verificación de errores.
+
+**Distribución de puntos (100 puntos):** Juan Felipe 33, Hernán 34, Mauricio 33. Se identificó como mejora documentar cambios en tiempo real y aumentar pruebas conjuntas.
+
+**Reuniones realizadas:** No hubo reuniones realizadas, pero hubo constante comunicación por WhatsApp, en la que se definían los plazos para cada tarea. Primero se realizó toda la parte de ingeniería de datos, posteriormente se desarrolló la aplicación y por último la documentación. Entre los retos encontrados, está la utilización de nuevas herramientas como Docker o FastAPI. Así como el debuggeo de errores con estas plataformas. Asimismo, hubo retos en la definición del reentrenamiento.
 
 
 
 
-
-
-
-
-
-
+------------------------------------------------------------
 
 # Proyecto 1 ETAPA 1
 

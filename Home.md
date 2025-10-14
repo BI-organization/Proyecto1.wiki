@@ -25,6 +25,7 @@ Así mismo se referencian los principales archivos:
 
 - El notebook con la aumentación de datos y el pipeline se encuentra en: [notebook aumentación](https://github.com/BI-organization/Proyecto1/blob/main/Proyecto1_2.ipynb)
 - El código de la API se encuentra en: [Código API](https://github.com/BI-organization/Proyecto1/tree/main/Deployment)
+- Para desplegar la aplicación sigas las instrucciones del readme
 
 # 1 Aumentación de datos y reentrenamiento del modelo
 
